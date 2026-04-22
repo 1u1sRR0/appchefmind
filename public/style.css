@@ -1,0 +1,132 @@
+:root {
+    --bg-color: #F7F7F9; 
+    --card-bg: #FFFFFF;
+    --text-main: #111111;
+    --text-muted: #6B7280;
+    --accent: #FF5A5F; 
+    --accent-hover: #E0484D;
+    
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+    --shadow-bento: 0 8px 30px rgba(0, 0, 0, 0.04);
+    --border-soft: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app-wrapper { max-width: 680px; margin: 0 auto; padding: 40px 20px; }
+
+/* HEADER */
+.bento-header { text-align: center; margin-bottom: 35px; }
+.bento-header h1 { font-family: 'Outfit', sans-serif; font-size: 3.2rem; font-weight: 900; letter-spacing: -1.5px; line-height: 1; }
+.bento-header span { color: var(--accent); }
+.tagline { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; margin-top: 8px; }
+
+/* BENTO GRID */
+.bento-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.col-span-2 { grid-column: span 2; }
+.bento-card { background: var(--card-bg); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-bento); border: var(--border-soft); overflow: hidden; }
+
+/* WIDGETS */
+.bento-widget { padding: 16px; display: flex; align-items: center; gap: 12px; }
+.widget-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; background: #F3F4F6; }
+.widget-info { flex-grow: 1; display: flex; flex-direction: column; }
+.widget-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+.widget-info strong { font-size: 0.95rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+
+/* INPUTS & BUTTONS */
+.bento-input { width: 100%; background: var(--bg-color); border: none; padding: 16px; border-radius: var(--radius-md); margin-bottom: 12px; font-size: 1rem; color: var(--text-main); transition: 0.2s; font-family: inherit; }
+.bento-input:focus { outline: 2px solid var(--accent); background: #fff; }
+.bento-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.bento-btn-primary { background: var(--text-main); color: white; border: none; padding: 16px; border-radius: var(--radius-md); font-weight: 600; font-size: 1rem; cursor: pointer; transition: 0.2s; font-family: inherit; }
+.bento-btn-primary:hover { transform: scale(0.98); opacity: 0.9; }
+.bento-btn-text { background: transparent; border: none; color: var(--accent); font-weight: 600; cursor: pointer; padding: 10px; font-family: inherit; }
+.bento-btn-icon { background: #F3F4F6; border: none; width: 36px; height: 36px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-main); transition: 0.2s; }
+.bento-btn-icon:hover { background: #E5E7EB; color: var(--accent); }
+
+/* UPLOAD WIDGET */
+.upload-widget { padding: 0; cursor: pointer; position: relative; min-height: 200px; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+.upload-widget:hover { transform: scale(0.99); }
+.upload-placeholder { padding: 40px 20px; text-align: center; }
+.upload-icon { color: var(--accent); margin-bottom: 12px; }
+.upload-placeholder h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+.upload-placeholder p { color: var(--text-muted); font-size: 0.9rem; }
+
+/* PREVIEW & SCANNER */
+.preview-container { width: 100%; height: 100%; position: relative; background: var(--bg-color); }
+#image-preview { width: 100%; height: auto; max-height: 500px; object-fit: contain; display: block; border-radius: var(--radius-lg); }
+#scanner-line { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent); box-shadow: 0 0 15px var(--accent), 0 0 30px var(--accent); z-index: 2; animation: scan 2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+@keyframes scan { 0% { top: 0; } 50% { top: 100%; } 100% { top: 0; } }
+
+/* ACCIÓN PRINCIPAL */
+.bento-btn-analyze { width: 100%; background: var(--accent); color: white; border: none; padding: 18px; border-radius: var(--radius-lg); font-weight: 700; font-size: 1.1rem; cursor: pointer; margin: 16px 0; transition: 0.2s; font-family: inherit; }
+.bento-btn-analyze:active { transform: scale(0.96); }
+
+/* LOADER */
+.progress-card { text-align: center; padding: 20px; }
+.bento-progress-bg { width: 100%; height: 6px; background: #F3F4F6; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+.bento-progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.4s ease-out; }
+#progress-text { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+
+/* DESPLEGABLES */
+.bento-accordion { background: var(--card-bg); border-radius: var(--radius-lg); margin-bottom: 16px; border: var(--border-soft); box-shadow: var(--shadow-bento); overflow: hidden; }
+.accordion-header { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; font-size: 1.1rem; user-select: none; }
+.arrow-icon { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); width: 20px; height: 20px; color: var(--text-muted); }
+.accordion-header:not(.collapsed) .arrow-icon { transform: rotate(180deg); color: var(--accent); }
+.accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); padding: 0 24px; }
+.accordion-content:not(.collapsed) { max-height: 5000px; padding-bottom: 24px; }
+
+/* INGREDIENTES */
+.ing-cat-block { margin-bottom: 20px; }
+.ing-cat-block h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; color: var(--text-muted); }
+.ing-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.ing-pill { background: #F3F4F6; color: var(--text-main); border: 1px solid #E5E7EB; padding: 8px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+
+/* TIENDAS (Shop Cards) */
+.shop-card { background: #F9FAFB; border: 1px solid var(--border-soft); padding: 16px; border-radius: var(--radius-md); margin-bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+.shop-card:last-child { margin-bottom: 0; }
+.shop-title { font-weight: 700; color: var(--text-main); font-size: 1rem; }
+.shop-address { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; }
+.shop-distance { font-size: 0.8rem; color: var(--accent); font-weight: 700; margin-top: 4px; display: inline-block; background: rgba(255, 90, 95, 0.1); padding: 4px 10px; border-radius: 8px; align-self: flex-start; }
+
+/* RECETAS Y STATS */
+.recipe-img { width: 100%; height: 180px; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 16px; }
+.recipe-stats { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.stat-item { background: #F3F4F6; padding: 12px; border-radius: var(--radius-sm); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.stat-item.used { background: rgba(46, 125, 50, 0.1); border: 1px solid rgba(46, 125, 50, 0.2); }
+.stat-item.missed { background: rgba(211, 47, 47, 0.1); border: 1px solid rgba(211, 47, 47, 0.2); }
+.stat-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-count { font-size: 1.2rem; font-weight: 800; margin-top: 4px; }
+.stat-pill { background: #F3F4F6; padding: 6px 12px; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600; color: var(--text-main); }
+.step-list { margin-top: 12px; }
+.step-item { display: flex; gap: 12px; margin-bottom: 16px; }
+.step-num { background: var(--text-main); color: white; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
+.step-text { font-size: 0.95rem; color: var(--text-main); line-height: 1.5; }
+
+/* ALERTS */
+.toast-alert { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); padding: 14px 24px; border-radius: 100px; font-weight: 600; font-size: 0.9rem; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+.toast-success { background: var(--text-main); color: white; }
+.toast-error { background: #FF3B30; color: white; }
+
+/* 2. ANIMACIONES DEL CLIMA */
+.weather-bento { display: flex; justify-content: space-between; align-items: center; }
+.weather-temp { font-size: 3rem; font-weight: 800; letter-spacing: -2px; color: var(--text-main); line-height: 1; }
+.weather-desc { color: var(--text-muted); text-transform: capitalize; font-weight: 500; }
+
+@keyframes spinSlow { 100% { transform: rotate(360deg); } }
+@keyframes floatCloud { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes rainDrop { 0% { transform: translateY(0); } 50% { transform: translateY(5px); } 100% { transform: translateY(0); } }
+
+.anim-sun { font-size: 2.8rem; display: inline-block; animation: spinSlow 12s linear infinite; filter: drop-shadow(0 0 10px rgba(255, 165, 0, 0.4)); }
+.anim-cloud { font-size: 2.8rem; display: inline-block; animation: floatCloud 4s ease-in-out infinite; }
+.anim-rain { font-size: 2.8rem; display: inline-block; animation: rainDrop 1.5s ease-in-out infinite; }
+.anim-snow { font-size: 2.8rem; display: inline-block; animation: spinSlow 8s linear infinite; }

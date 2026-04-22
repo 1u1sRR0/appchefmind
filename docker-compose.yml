@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"   # Puerto por donde los microservicios se enviarán mensajes
+      - "15672:15672" # Puerto para ver el panel de control web
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017" # Puerto por donde nos conectaremos a la base de datos
